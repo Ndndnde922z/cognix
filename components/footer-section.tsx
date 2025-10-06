@@ -25,7 +25,7 @@ export default memo(function FooterSection() {
               <Twitter className="w-5 h-5 text-[oklch(0.75_0_0)] group-hover:text-white transition-colors duration-300" />
             </a>
             <a
-              href="https://t.me/cognix"
+              href="https://t.me/CogniXonSOL"
               target="_blank"
               rel="noopener noreferrer"
               className="glass p-3 rounded-full hover:glow-silver transition-all duration-300 group"
