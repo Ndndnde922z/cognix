@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --color-background: oklch(0.145 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-card: oklch(0.145 0 0);
+  --color-card-foreground: oklch(0.985 0 0);
+  --color-popover: oklch(0.145 0 0);
+  --color-popover-foreground: oklch(0.985 0 0);
+  --color-primary: oklch(0.985 0 0);
+  --color-primary-foreground: oklch(0.205 0 0);
+  --color-secondary: oklch(0.269 0 0);
+  --color-secondary-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.269 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-accent: oklch(0.269 0 0);
+  --color-accent-foreground: oklch(0.985 0 0);
+  --color-destructive: oklch(0.396 0.141 25.723);
+  --color-destructive-foreground: oklch(0.637 0.237 25.331);
+  --color-border: oklch(0.269 0 0);
+  --color-input: oklch(0.269 0 0);
+  --color-ring: oklch(0.439 0 0);
+  
+  --radius-sm: 0.425rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.825rem;
+  --radius-xl: 1.025rem;
+}
+
+@layer base {
+  * {
+    border-color: oklch(0.269 0 0);
+  }
+  
+  body {
+    background-color: #000000;
+    color: oklch(0.985 0 0);
+    overflow-x: hidden;
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  /* Custom Scrollbar - CogniX Theme */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0d1428 0%, #1a1a1a 100%);
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0f1a3a 0%, #2a2a2a 100%);
+    box-shadow: 0 0 10px rgba(13, 20, 40, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(180deg, #1a2550 0%, #3a3a3a 100%);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #0d1428 #0a0a0a;
+  }
+
+  /* Smooth scrolling */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+/* Glassmorphism utilities - Оптимизировано для производительности */
+@layer components {
+  .glass {
+    background: rgba(10, 15, 31, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease-out;
+  }
+
+  .glass-strong {
+    background: rgba(10, 15, 31, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s ease-out;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 15px rgba(13, 20, 40, 0.4), 0 0 30px rgba(13, 20, 40, 0.2);
+    transition: box-shadow 0.4s ease-out;
+  }
+
+  .glow-silver {
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.15), 0 0 30px rgba(192, 192, 192, 0.08);
+    transition: box-shadow 0.4s ease-out;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Wallet Adapter Custom Styles */
+  .wallet-adapter-button {
+    background: rgba(10, 15, 31, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    border-color: oklch(0.2 0.06 250);
+  }
+
+  .wallet-adapter-button:hover {
+    border-color: oklch(0.75 0 0);
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.2), 0 0 40px rgba(192, 192, 192, 0.1);
+  }
+
+  .wallet-adapter-button-trigger {
+    background: rgba(10, 15, 31, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    border-color: oklch(0.2 0.06 250);
+  }
+
+  .wallet-adapter-button-trigger:hover {
+    border-color: oklch(0.75 0 0);
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.2), 0 0 40px rgba(192, 192, 192, 0.1);
+  }
+
+  .wallet-adapter-modal-wrapper {
+    backdrop-filter: blur(12px);
+  }
+
+  .wallet-adapter-modal {
+    background: rgba(10, 15, 31, 0.6);
+    backdrop-filter: blur(30px);
+    border: 2px solid oklch(0.2 0.06 250);
+    border-radius: 1.5rem;
+  }
+
+  .wallet-adapter-modal-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .wallet-adapter-modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .wallet-adapter-modal-list-item {
+    background: rgba(10, 15, 31, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .wallet-adapter-modal-list-item:hover {
+    border-color: oklch(0.2 0.06 250);
+    box-shadow: 0 0 20px rgba(13, 20, 40, 0.5), 0 0 40px rgba(13, 20, 40, 0.3);
+    transform: scale(1.02);
+  }
+
+  .wallet-adapter-button-start-icon,
+  .wallet-adapter-button-end-icon {
+    margin-right: 0.5rem;
+  }
+
+  /* Скрываем стандартную кнопку, если используем свою */
+  .wallet-adapter-button[hidden] {
+    display: none;
+  }
+}
+
+/* Access Code Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
